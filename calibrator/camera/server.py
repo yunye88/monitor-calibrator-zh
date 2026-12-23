@@ -35,9 +35,9 @@ PHOTO_ID = re.compile(r"^[0-9a-f]{12}$")
 DEVICE_COOKIE = "mc_device"
 IDLE_RELEASE = 10 * 60  # a silent device loses the session after this many seconds
 BUSY_PAGE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camera check busy</title><body style="font:17px/1.5 system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 20px">
-<h2>Another device is connected</h2><p>The camera check accepts one device at a time. On the PC, press
-<b>Disconnect</b> in the Camera check tab, then scan the new QR code.</p></body>"""
+<title>拍照检查被占用</title><body style="font:17px/1.5 system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 20px">
+<h2>Another device is connected<br>另一台设备已连接</h2><p>手机拍照检查一次只能连接一台设备。请在电脑的“手机拍照校准”页面点
+<b>“断开手机”</b>，然后用手机扫描电脑上新出现的二维码。</p></body>"""
 SECURITY_HEADERS = {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",

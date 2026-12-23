@@ -1,5 +1,7 @@
 # Monitor Calibrator
 
+[简体中文说明 / Chinese README](README.zh-CN.md) —— 本仓库是简体中文汉化版（Simplified Chinese edition），PC 界面与手机拍照页均已汉化，设 `MC_LANG=en` 可切回英文。
+
 A Windows app for adjusting display colors and trying to match two screens. I built it because the laptop screen and external monitor on my desk had noticeably different whites and blacks.
 
 The app detects the monitor its window is on, suggests settings, and lets you preview them. **If you don't confirm within 15 seconds, it restores the previous settings.** A colorimeter isn't required, although this isn't a substitute for proper hardware calibration.

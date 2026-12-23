@@ -50,7 +50,7 @@ def _bring_existing_to_front() -> None:
     def visit(hwnd, _):
         buffer = ctypes.create_unicode_buffer(256)
         winapi.user32.GetWindowTextW(hwnd, buffer, 256)
-        if buffer.value.startswith("Monitor Calibrator") and winapi.user32.IsWindowVisible(hwnd):
+        if buffer.value.startswith(("Monitor Calibrator", "显示器校准器")) and winapi.user32.IsWindowVisible(hwnd):
             found.append(hwnd)
         return True
 
@@ -186,7 +186,9 @@ def main(argv=None):
         return cmd_auto(_target(all_displays, args.display), max(5, args.timeout))
 
     from calibrator import app
+    from calibrator.ui import zh
 
+    zh.install()  # 简体中文界面层（设 MC_LANG=en 可切回英文）
     log.info("window started")
     app.run(_target(all_displays, args.display), timeout=max(5, args.timeout),
             auto_on_launch=False if args.no_auto else None)
