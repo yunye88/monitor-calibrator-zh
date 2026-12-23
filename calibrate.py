@@ -185,10 +185,9 @@ def main(argv=None):
     if args.auto:
         return cmd_auto(_target(all_displays, args.display), max(5, args.timeout))
 
-    from calibrator import app
-    from calibrator.ui import zh
+    from calibrator import app, plugins
 
-    zh.install()  # 简体中文界面层（设 MC_LANG=en 可切回英文）
+    plugins.load_all()  # 加载 plugins/ 目录下的插件（如简体中文界面插件 zh-CN）
     log.info("window started")
     app.run(_target(all_displays, args.display), timeout=max(5, args.timeout),
             auto_on_launch=False if args.no_auto else None)

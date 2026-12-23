@@ -1,6 +1,6 @@
 # Monitor Calibrator
 
-[简体中文说明 / Chinese README](README.zh-CN.md) —— 本仓库是简体中文汉化版（Simplified Chinese edition），PC 界面与手机拍照页均已汉化，设 `MC_LANG=en` 可切回英文。
+[简体中文说明 / Chinese README](README.zh-CN.md) —— 简体中文界面以**插件**形式提供（`plugins/zh-CN/`，见 [plugins/README.md](plugins/README.md)），启动时自动加载，PC 界面与手机拍照页均显示中文；设 `MC_LANG=en` 可切回英文。简体中文插件介绍见 [plugins/zh-CN/README.md](plugins/zh-CN/README.md)。
 
 A Windows app for adjusting display colors and trying to match two screens. I built it because the laptop screen and external monitor on my desk had noticeably different whites and blacks.
 

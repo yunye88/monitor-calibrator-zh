@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""中文界面层：在 Tk 控件写入文字时，把英文原文替换成中文译文。
+"""中文界面层（简体中文插件 plugins/zh-CN 的核心实现）：
+在 Tk 控件写入文字时，把英文原文替换成中文译文。
 
 设计原则：
   * 不改原作者的逻辑与日志文件；只在“文字进入控件/对话框”的边界做替换。
   * 中文里已含中文时直接放行（幂等），所以重复包裹不会出问题。
-  * 想回到英文：不调用 install() 即可（或设环境变量 MC_LANG=en）。
+  * 想回到英文：禁用本插件即可（启动时设环境变量 MC_LANG=en，或 MC_PLUGINS=）。
   * 排查漏翻：设环境变量 MC_I18N_LOG=1，未命中的英文会追加到
     %LOCALAPPDATA%\\MonitorCalibrator\\i18n_missing.log。
 """
@@ -51,7 +52,7 @@ _EXACT.setdefault("red", "红")
 _EXACT.setdefault("green", "绿")
 _EXACT.setdefault("blue", "蓝")
 try:  # 黑位说明长文用函数原文当键，避免手抄出错
-    from .. import blacks as _blacks
+    from calibrator import blacks as _blacks
 
     _EXACT.setdefault(_blacks.info_text(), _BLACKS_INFO_ZH)
 except Exception:  # pragma: no cover

@@ -3,22 +3,27 @@
 > 基于开源项目 [ooiac/monitor-calibrator](https://github.com/ooiac/monitor-calibrator)（MIT 许可）制作的**简体中文界面版**。
 > 一个 Windows 小工具：不用校色仪，也能调显示器的颜色、亮度，并把两块屏幕的白点 / 亮度 / 伽马尽量调到一致。
 
-原版是英文界面。本汉化版在**不改动原程序逻辑**的前提下，新增了一层运行时中文界面（PC 端的五个页面、弹窗、日志文字，以及手机拍照页面全部为中文）。
+原版是英文界面。本汉化版**把中文做成一个即插即用的插件**（`plugins/zh-CN/`），主程序只加了一个十来行的插件加载器——原程序的界面代码、手机页面一律没改。启动时插件自动生效，PC 端五个页面、弹窗、提示和手机拍照页面全部显示为中文。
 
 ![概览页](docs/overview.png)
 
-## 汉化版做了什么
+## 汉化插件（plugins/zh-CN）
 
 | 文件 | 说明 |
 |---|---|
-| `calibrator/ui/zh.py` | 运行时中文界面层：在文字进入 Tk 控件的边界做替换，不改原代码逻辑与日志文件 |
-| `calibrator/ui/zh_text.py` | 中英词条表（含带参数的模板，如时间、百分比、色温） |
-| `calibrator/camera/page.html` | 手机拍照页（校准用的测试图 + 拍照上传页）整体汉化 |
-| `calibrator/camera/server.py` | 局域网服务页（等待手机连接等提示）双语化 |
-| `calibrate.py` | 启动时装载中文层；窗口复用判断兼容中文标题「显示器校准器」 |
+| `plugins/zh-CN/plugin.json` | 插件清单（id、名称、版本、语言、入口） |
+| `plugins/zh-CN/plugin.py` | 插件入口：装上中文界面层，并把手机拍照页指向中文版 `page.html` |
+| `plugins/zh-CN/zh.py` | 运行时中文界面层：在文字进入 Tk 控件的边界做替换，不改原代码逻辑与日志文件 |
+| `plugins/zh-CN/zh_text.py` | 中英词条表（含带参数的模板，如时间、百分比、色温） |
+| `plugins/zh-CN/page.html` | 手机拍照页的中文版（测试图 + 拍照上传页） |
+| `plugins/zh-CN/README.md` | 插件的详细中文介绍 |
+| `plugins/README.md` | 插件系统说明：目录结构、清单字段、启用/停用环境变量、如何写新插件 |
+| `calibrator/plugins.py` | 主程序里唯一的“新代码”：启动时扫描 `plugins/` 并调用各插件 `install()` 的小加载器 |
 | `make_e2417h_profiles.py` | 附赠小脚本：给戴尔 E2417H 生成“偏暖修正”用的 ICC 曲线文件（带 vcgt），可按色温（6800K～8200K）批量生成 |
 
-**想切回英文界面**：设置环境变量 `MC_LANG=en` 再启动即可。
+**想切回英文界面**：启动前设置环境变量 `MC_LANG=en` 即可（或设 `MC_PLUGINS=` 不加载任何插件）。
+
+**想加别的语言 / 写插件**：复制一份 `plugins/zh-CN/` 改个目录名和 `plugin.json` 的 `id`、`lang`，把词条换成目标语言即可，详见 [`plugins/README.md`](plugins/README.md)。
 
 其它（DDC/CI 调节、显卡伽马曲线、手机拍照测伽马 / 屏幕匹配、历史与还原、命令行参数等）与原版完全一致，详见下方说明或原版 README。
 
