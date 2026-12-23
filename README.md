@@ -1,90 +1,101 @@
-# Monitor Calibrator
+# 显示器校准器（Monitor Calibrator · 简体中文版）
 
-[简体中文说明 / Chinese README](README.zh-CN.md) —— 简体中文界面以**插件**形式提供（`plugins/zh-CN/`，见 [plugins/README.md](plugins/README.md)），启动时自动加载，PC 界面与手机拍照页均显示中文；设 `MC_LANG=en` 可切回英文。简体中文插件介绍见 [plugins/zh-CN/README.md](plugins/zh-CN/README.md)。
+[English README](README.en.md) | 简体中文
 
-A Windows app for adjusting display colors and trying to match two screens. I built it because the laptop screen and external monitor on my desk had noticeably different whites and blacks.
+> 基于开源项目 [ooiac/monitor-calibrator](https://github.com/ooiac/monitor-calibrator)（MIT 许可）的**简体中文界面版**。
+> 一个 Windows 小工具：不用校色仪，也能调显示器的颜色、亮度，并把两块屏幕的白点 / 亮度 / 伽马尽量调到一致。
 
-The app detects the monitor its window is on, suggests settings, and lets you preview them. **If you don't confirm within 15 seconds, it restores the previous settings.** A colorimeter isn't required, although this isn't a substitute for proper hardware calibration.
+原版是英文界面。本汉化版**把中文做成一个即插即用的插件**（[`plugins/zh-CN/`](plugins/zh-CN/README.md)），主程序只加了一个很小的插件加载器（[`calibrator/plugins.py`](calibrator/plugins.py)）——原程序的界面代码、手机页面一律没改。启动时插件自动生效，PC 端五个页面、弹窗、提示和手机拍照页面全部显示为中文。
 
-![Overview page](docs/overview.png)
+![概览页（中文界面）](docs/zh/overview.png)
 
-## What it can adjust
+程序会认出窗口当前所在的那块屏幕，给出建议设置并让你先预览。**如果 15 秒内没有点“保留”，它会自动还原成之前的设置。** 不需要校色仪，不过它不能替代正规的硬件校色。
 
-- **Graphics-card gamma ramps**, which affect colors on both built-in and external displays.
-- **Monitor controls** through DDC/CI, when available: brightness, contrast, color mode, RGB gains, and black level.
-- **Laptop brightness**, through the supported Windows display interfaces.
+## 它能调什么
 
-DDC/CI must be enabled in the monitor's own menu. Not every screen exposes every control.
+- **显卡伽马曲线**：内置屏和外接屏都有效。
+- **显示器自身的设置**（通过 DDC/CI，需显示器支持）：亮度、对比度、色彩模式、RGB 增益、黑位。
+- **笔记本屏幕亮度**（通过 Windows 支持的显示接口）。
 
-## Install and run
+DDC/CI 需要在显示器自己的菜单里打开。不是每块屏都开放所有控件。
 
-Windows 10 or 11 is required. Double-click `Calibrate.bat`. On first launch, the installer checks whether Python is available, offers to install it if necessary, and checks optional dependencies for the phone feature. It can also add a Start menu shortcut.
+## 安装与运行
+
+需要 Windows 10 或 11。双击 `Calibrate.bat`。首次启动时安装器会检查 Python 是否可用（必要时提示安装），并检查手机拍照功能需要的可选依赖；也可以创建开始菜单快捷方式。
 
 ```sh
-python install.py             # run setup again
-python install.py --check     # report dependencies, don't install
-python install.py --uninstall # remove installed shortcuts
+python install.py             # 重新运行安装向导
+python install.py --check     # 只检查依赖，不安装
+python install.py --uninstall # 移除已创建的快捷方式
 ```
 
-Move the window onto the display you want to change or select it in the screen map. **Calibrate** previews a suggestion; **Keep** accepts it and **Go back** restores the previous setting. **Adjust** has presets and individual sliders; changes are applied only when you press Preview. **Compare** switches between before/after views using sample pictures or charts.
+把窗口拖到想调的那块屏幕上，或者在界面里的屏幕地图上选中它。**校准** 会预览一个建议；**保留** 接受这次更改，**返回** 还原到之前的状态。**手动调节** 页有预设和单独的滑块，改动只有按了预览才会生效。**前后对比** 可以用示例图片或测试图在“改动前 / 改动后”之间切换。
 
-![Manual adjustments](docs/adjust.png)
+![手动调节（中文界面）](docs/zh/adjust.png)
 
-## Matching two screens (experimental)
+> 小提示：通过显卡伽马曲线做的调整，在 Windows 重启或睡眠唤醒后会被系统清空——这是 Windows 的机制。确认满意的方案可以在软件里保留，软件可以在登录时重新套用；或者重新点一次“应用”。
 
-**Match screens** shows the same test pattern on each display and walks through brightness, whites, grays, blacks, and picture comparison. Cancel or Esc returns everything to its saved state.
+## 汉化插件（plugins/zh-CN）
 
-![Matching two screens](docs/match.png)
+| 文件 | 说明 |
+|---|---|
+| `plugins/zh-CN/plugin.json` | 插件清单（id、名称、版本、语言、入口） |
+| `plugins/zh-CN/plugin.py` | 插件入口：装上中文界面层，并把手机拍照页指向中文版 `page.html` |
+| `plugins/zh-CN/zh.py` | 运行时中文界面层：在文字进入 Tk 控件的边界做替换，不改原代码逻辑与日志文件 |
+| `plugins/zh-CN/zh_text.py` | 中英词条表（含带参数的模板，如时间、百分比、色温） |
+| `plugins/zh-CN/page.html` | 手机拍照页的中文版（测试图 + 拍照上传页） |
+| `plugins/zh-CN/README.md` | 插件的详细中文介绍 |
+| [`plugins/README.md`](plugins/README.md) | 插件系统说明：目录结构、清单字段、启用/停用环境变量、如何写新插件 |
+| `calibrator/plugins.py` | 主程序里唯一的“新代码”：启动时扫描 `plugins/` 并调用各插件 `install()` 的小加载器 |
+| `make_e2417h_profiles.py` | 附赠小脚本：给戴尔 E2417H 生成“偏暖修正”用的 ICC 曲线文件（带 vcgt），可按色温（6800K～8200K）批量生成 |
 
-**Match with my phone** takes one photo containing multiple screens, so the camera processes their whites and brightness under the same conditions. The brighter screen can then be reduced to match the dimmer one. A camera cannot create colors that a panel cannot display, so gamut differences will remain, particularly with saturated reds, greens, and blues.
+**想切回英文界面**：启动前设置环境变量 `MC_LANG=en` 即可（或设 `MC_PLUGINS=` 不加载任何插件）。
 
-## Blacks on LCD panels
+**想加别的语言 / 写插件**：复制一份 `plugins/zh-CN/` 改个目录名和 `plugin.json` 的 `id`、`lang`，把词条换成目标语言即可，详见 [`plugins/README.md`](plugins/README.md)。
 
-LCDs still have backlight glow when displaying black, unlike OLEDs. **Enhanced blacks** changes the bottom of the gamma curve to darken near-black tones, and can adjust the monitor's black-level control when supported. It can't make an LCD backlight turn off per pixel.
+其它功能（DDC/CI 调节、显卡伽马曲线、手机拍照测伽马 / 屏幕匹配、历史与还原、命令行参数等）与原版完全一致。
 
-If blacks are consistently gray, check whether the graphics driver is outputting **Limited** rather than **Full** RGB range. Intel, NVIDIA, and AMD provide this setting in their display-control utilities.
+## 同时匹配两块屏幕（实验性功能）
 
-## Measuring gamma with a phone
+**屏幕匹配** 会在每块屏上显示同一张测试图，依次走一遍亮度、白点、灰阶、黑位和画面比较。按取消或 Esc 会把所有改动还原到已保存的状态。
 
-Open **Phone camera**, start the local connection, and scan the QR code. Your phone and PC must be on the same Wi-Fi network. Display the chart, step back roughly two meters, and take the picture.
+![屏幕匹配（中文界面）](docs/zh/match.png)
 
-The chart compares solid grayscale patches with checkerboard patterns that have a known average luminance. Matching them in a photo gives an estimate of the display's gamma curve. Because the references and test patches go through the same camera processing, much of that processing cancels out. The app measures the red, green, and blue channels separately.
+**用手机匹配** 会拍一张同时包含多块屏幕的照片，让相机在完全相同的条件下处理它们各自的白点和亮度；然后把较亮的那块压暗去贴合较暗的那块。相机无法凭空造出面板显示不了的颜色，所以色域差异仍然存在，尤其是饱和的红、绿、蓝。
 
-White-point measurement is different: the camera's automatic white balance can change the result. For that, lock white balance at 6500 K or include a trusted reference display in the shot.
+## 用手机测量伽马
 
-Each chart also contains a fresh code (20 bits plus a checksum) so unrelated photos and stale charts are rejected. The app checks for likely screenshots and moiré problems as well; step farther away if the image shows interference patterns.
+打开 **手机拍照校准**，启动本地连接，然后用手机扫描二维码。手机和电脑必须在同一个 Wi-Fi 网络下。按提示显示测试图，后退约两米再拍照。
 
-## Recovery and safety
+![手机拍照校准（中文界面）](docs/zh/camera.png)
 
-- Every preview begins by saving the current settings.
-- **History & safety** provides Undo and Restore original.
-- If the app or computer closes mid-change, the next launch restores the pending state.
-- `restore.bat` can restore settings without opening the main app.
-- Windows may reset gamma after sleep or restart. The app can reapply kept settings on sign-in, while avoiding changes deliberately made by another color tool.
+测试图用纯色灰阶色块和已知平均亮度的棋盘格做对比：在照片里把它们对上，就能估算出显示器的伽马曲线；因为参考块和测试块经过的是同一套相机处理，大部分处理偏差会相互抵消。程序会分别测量红、绿、蓝三个通道。
 
-HDR and Windows Auto Color Management may override gamma-ramp settings. Some Windows configurations also limit very warm color adjustments. The optional command below removes that limit, but requires administrator permissions and a restart:
+白点测量则不同：相机的自动白平衡会影响结果。测白点时请把白平衡锁定在 6500 K，或者让一块可信的参考屏幕一起入镜。
+
+每张测试图还带有一个随机校验码，用来拒收无关照片和过期测试图；程序也会检查是否是截屏、有没有摩尔纹——如果画面出现干涉条纹，就离远一点再拍。
+
+## 液晶屏的黑位
+
+液晶屏显示黑色时背光仍然亮着（不像 OLED 能逐像素关灯）。**增强黑位** 会把伽马曲线最底下一段压暗，让接近纯黑的画面更深；如果显示器支持，也会顺手调它的黑电平控件。但它没法让液晶的背光真的关掉。
+
+如果黑色一直发灰，检查一下显卡驱动输出的是不是**有限范围（Limited）**而不是完全范围（Full）：Intel、NVIDIA、AMD 的显卡控制面板里都有这个选项。
+
+## 恢复与安全
+
+- 每次预览前都会先保存当前设置。
+- **历史与安全** 页提供撤销和“恢复最初的设置”。
+- 如果程序或电脑在改动中途关闭，下次启动会自动恢复未确认的状态。
+- `restore.bat` 不打开主程序也能恢复设置。
+- Windows 可能在睡眠或重启后重置伽马；程序可以在登录时重新套用已保留的设置，同时不会覆盖其它校色软件故意做的改动。
+
+HDR 和 Windows 自动颜色管理可能会覆盖伽马曲线。部分 Windows 配置还会限制很暖的色温调整，下面这条可选命令可以解除限制（需要管理员权限并重启）：
 
 ```sh
 python calibrate.py --unlock-gamma-range
 ```
 
-## Under the hood
-
-The application is Python with a Tkinter interface and Windows APIs called through `ctypes`. Pillow and `qrcode` are optional dependencies used for the phone camera.
-
-- **Display identification:** Windows display APIs find the current monitor, while EDID information from the registry helps tie saved settings to a physical screen.
-- **DDC/CI:** the app talks to supported external monitors through `dxva2.dll`.
-- **Gamma adjustments:** 256-entry graphics-card gamma curves alter the displayed output without changing image files.
-- **Phone connection:** a small local server from Python's standard library uses a random QR token and locks the session to the first phone that connects.
-- **Rollback:** the previous state is saved before a change and marked as pending until the user keeps it.
-
-There are unit tests, including simulated photos generated from displays with known gamma values:
-
-```sh
-python -m unittest discover -s tests
-```
-
-## Command line
+## 命令行
 
 ```sh
 python calibrate.py --list
@@ -93,12 +104,30 @@ python calibrate.py --restore all
 python calibrate.py --restore all --original
 ```
 
-`--list` reports connected displays and supported controls without changing anything. `--auto` calibrates the display associated with the console. The restore commands undo recent changes or return to the pre-app original settings.
+`--list` 列出已连接的显示器和支持的控件，不做任何改动；`--auto` 校准控制台所在的那块屏；`--restore` 相关命令用于撤销最近的改动或恢复到使用前的原始设置。
 
-## Privacy and limitations
+## 原理简述
 
-The app does not require an account, send telemetry, or check for updates. The phone page runs only on the local network while it is open, with a token from the QR code and one active phone. Photos stay in memory unless you enable the option to retain the last five; retained photos are saved without location metadata. **Search online** is the exception: it opens a browser search for the monitor model when clicked.
+程序用 Python + Tkinter 编写，通过 ctypes 调用 Windows API；Pillow 和 qrcode 是手机拍照功能的可选依赖。
 
-This is mainly tested on my own laptop and external monitor. DDC/CI support varies, phone measurements are estimates, and software can't compensate for every physical difference between panels.
+- **显示器识别**：Windows 显示 API 找到当前屏幕，再用注册表里的 EDID 信息把保存的设置绑定到具体的物理屏幕。
+- **DDC/CI**：通过 `dxva2.dll` 与支持的外接显示器通信（需要在显示器菜单里打开 DDC/CI）。
+- **伽马调整**：256 级的显卡伽马查找表，只改变显示输出，不动图片文件。
+- **手机连接**：用 Python 标准库起一个很小的本地服务，凭二维码里的随机令牌，且只锁定第一部连上的手机。
+- **回滚**：改动前先保存之前的状态，直到用户点“保留”前都标记为待确认。
 
-MIT License.
+单元测试（包含用已知伽马值模拟生成的“照片”，以及汉化插件的冒烟测试）：
+
+```sh
+python -m unittest discover -s tests
+```
+
+## 隐私与局限
+
+程序不需要账号，不发送遥测，不检查更新。手机页面只在打开期间于局域网内运行，凭二维码令牌且只有一部活跃手机；照片默认只留在内存里。**联网搜索** 是唯一例外：点击时会用浏览器搜索你这款显示器的型号。
+
+DDC/CI 支持因显示器而异，手机测量是估算值，软件也无法弥补面板之间所有的物理差异。这不是硬件校色仪的替代品。
+
+## 许可
+
+[MIT License](LICENSE)。原项目版权归 Monitor Calibrator contributors 所有；本简体中文汉化版同样以 MIT 许可发布。
