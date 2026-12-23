@@ -11,6 +11,15 @@
 
 程序会认出窗口当前所在的那块屏幕，给出建议设置并让你先预览。**如果 15 秒内没有点“保留”，它会自动还原成之前的设置。** 不需要校色仪，不过它不能替代正规的硬件校色。
 
+## 下载
+
+- **压缩包（推荐）**：到 [Releases 页面](https://github.com/yunye88/monitor-calibrator-zh/releases) 下载 `monitor-calibrator-zh-1.0.0.zip`，解压到任意文件夹，双击 `Calibrate.bat` 即可（首次运行会自动检查/引导安装 Python 和手机拍照所需依赖）。
+- **源码**：
+
+```sh
+git clone https://github.com/yunye88/monitor-calibrator-zh.git
+```
+
 ## 它能调什么
 
 - **显卡伽马曲线**：内置屏和外接屏都有效。
