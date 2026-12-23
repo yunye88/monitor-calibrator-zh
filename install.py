@@ -85,13 +85,20 @@ def setup(assume_yes: bool, check_only: bool, first_run: bool = False) -> int:
                 print("Added. Look for \"Monitor Calibrator\" in the Start menu.")
             except Exception as exc:  # shortcuts are a convenience; never fail setup over one
                 print(f"Couldn't add it ({exc}). You can always start it with Calibrate.bat.")
+    if not startup.has_desktop_shortcut():
+        if ask("\nAdd the 显示器校准器 icon to your desktop?", True, assume_yes):
+            try:
+                startup.add_desktop_shortcut()
+                print("Added. Look for \"显示器校准器\" on your desktop.")
+            except Exception as exc:  # shortcuts are a convenience; never fail setup over one
+                print(f"Couldn't add it ({exc}). You can always start it with Calibrate.bat.")
     mark_done()
     if first_run:
         print("\nSetup is done and won't run again. Starting Monitor Calibrator…")
         if failed and not assume_yes:
             ask("Press Enter to continue.", True)  # leave the error on screen until it's been read
     else:
-        print("\nDone. Start it with Calibrate.bat" + (" or from the Start menu." if startup.has_menu_shortcut() else "."))
+        print("\nDone. Start it with Calibrate.bat" + (" or from the Start menu / desktop." if startup.has_menu_shortcut() else "."))
     return 0
 
 

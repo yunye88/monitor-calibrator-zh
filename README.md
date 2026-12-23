@@ -13,7 +13,7 @@
 
 ## 下载
 
-- **压缩包（推荐）**：到 [Releases 页面](https://github.com/yunye88/monitor-calibrator-zh/releases) 下载 `monitor-calibrator-zh-1.0.0.zip`，解压到任意文件夹，双击 `Calibrate.bat` 即可（首次运行会自动检查/引导安装 Python 和手机拍照所需依赖）。
+- **压缩包（推荐）**：到 [Releases 页面](https://github.com/yunye88/monitor-calibrator-zh/releases) 下载最新的 `monitor-calibrator-zh-*.zip`，解压到任意文件夹，双击 `Calibrate.bat` 即可（首次运行会自动检查/引导安装 Python 和手机拍照所需依赖，并可一键创建桌面 / 开始菜单快捷方式）。
 - **源码**：
 
 ```sh
@@ -30,7 +30,7 @@ DDC/CI 需要在显示器自己的菜单里打开。不是每块屏都开放所�
 
 ## 安装与运行
 
-需要 Windows 10 或 11。双击 `Calibrate.bat`。首次启动时安装器会检查 Python 是否可用（必要时提示安装），并检查手机拍照功能需要的可选依赖；也可以创建开始菜单快捷方式。
+需要 Windows 10 或 11。双击 `Calibrate.bat`。首次启动时安装器会检查 Python 是否可用（必要时提示安装），并检查手机拍照功能需要的可选依赖；还会询问是否在**桌面**和**开始菜单**创建「显示器校准器」快捷方式（带彩色应用图标，双击即可打开）。当时没添加也没关系，之后运行 `python install.py` 可以随时补上。
 
 ```sh
 python install.py             # 重新运行安装向导
@@ -57,6 +57,7 @@ python install.py --uninstall # 移除已创建的快捷方式
 | [`plugins/README.md`](plugins/README.md) | 插件系统说明：目录结构、清单字段、启用/停用环境变量、如何写新插件 |
 | `calibrator/plugins.py` | 主程序里唯一的“新代码”：启动时扫描 `plugins/` 并调用各插件 `install()` 的小加载器 |
 | `make_e2417h_profiles.py` | 附赠小脚本：给戴尔 E2417H 生成“偏暖修正”用的 ICC 曲线文件（带 vcgt），可按色温（6800K～8200K）批量生成 |
+| `calibrator/icon.ico` | 应用图标：桌面 / 开始菜单快捷方式与程序窗口都用它 |
 
 **想切回英文界面**：启动前设置环境变量 `MC_LANG=en` 即可（或设 `MC_PLUGINS=` 不加载任何插件）。
 

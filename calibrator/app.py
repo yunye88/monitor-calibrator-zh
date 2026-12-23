@@ -7,6 +7,7 @@ import threading
 import time
 import tkinter as tk
 import webbrowser
+from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from . import backup, confirm, engine, profiles, requirements, startup
@@ -741,5 +742,11 @@ class App:
 
 def run(start_display, timeout: int = 15, auto_on_launch: bool | None = None) -> None:
     root = tk.Tk()
+    icon = Path(__file__).with_name("icon.ico")
+    if icon.is_file():
+        try:
+            root.iconbitmap(default=str(icon))
+        except tk.TclError:
+            pass
     App(root, start_display, timeout, auto_on_launch)
     root.mainloop()
